@@ -1,0 +1,102 @@
+{
+  "inspection_date_asia_shanghai": "2026-10-26",
+  "torch_version": "2.6.0",
+  "repository_head": "5fbddfdc646c2336de4e3831f01e57685657db1d",
+  "source_note": "Current working tree includes pre-existing uncommitted model edits; not reconstructed historical training source.",
+  "config": {
+    "dataset": "bpe-memmap train=data/tokenized/TinyStoriesV2-GPT4-train.bpe.uint32.bin val=data/tokenized/TinyStoriesV2-GPT4-valid.bpe.uint32.bin",
+    "token_dtype": "uint32",
+    "vocab_size": 50257,
+    "d_model": 256,
+    "num_heads": 8,
+    "d_ff": 1024,
+    "num_layers": 6,
+    "theta": 10000.0,
+    "max_seq_len": 1024,
+    "context_length": 256,
+    "batch_size": 32,
+    "total_iters": 5000,
+    "learning_rate": 0.0003,
+    "min_learning_rate": 3e-05,
+    "warmup_iters": 200,
+    "cosine_cycle_iters": 2000,
+    "weight_decay": 0.1,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "grad_clip": 1.0,
+    "device": "cpu",
+    "seed": 1337,
+    "checkpoint_path": "checkpoints/latest.pt",
+    "use_custom_cross_entropy_requested": true,
+    "use_custom_cross_entropy_active": true,
+    "use_custom_clip_gradient_requested": true,
+    "use_custom_clip_gradient_active": true,
+    "tokenizer_mode": "bpe",
+    "tokenizer_vocab_path": "tests/fixtures/gpt2_vocab.json",
+    "tokenizer_merges_path": "tests/fixtures/gpt2_merges.txt",
+    "tokenizer_special_tokens": [
+      "<|endoftext|>"
+    ]
+  },
+  "checkpoint_sha256": "83d4806754a30b4b5435fb567eb60d6bda606242e3fd5939e75fd93c701158c6",
+  "config_sha256": "21b251882a33a05c4917c302894a3ba49c5b4eaffdd52638686e6f45206e2e7e",
+  "checkpoint_bytes": 384362413,
+  "checkpoint_keys": [
+    "model_state_dict",
+    "optimizer_state_dict",
+    "iteration"
+  ],
+  "iteration": 4000,
+  "parameter_tensor_count": 57,
+  "parameter_count": 32026368,
+  "parameter_dtypes": [
+    "torch.float32"
+  ],
+  "all_parameters_finite": true,
+  "optimizer_steps": [
+    4000
+  ],
+  "nonzero_first_moment_tensor_count": 57,
+  "optimizer_groups": [
+    {
+      "lr": 3e-05,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.1
+    }
+  ],
+  "strict_load": "<All keys matched successfully>",
+  "train_token_file_exists": false,
+  "validation": {
+    "bytes": 22141164,
+    "tokens": 5535291,
+    "min_id": 0,
+    "max_id": 50256
+  },
+  "current_cpu_smoke": {
+    "batch_size": 1,
+    "context_length": 64,
+    "starts": [
+      0,
+      1845097,
+      3690194,
+      5535226
+    ],
+    "target_tokens": 256,
+    "losses": [
+      4.557360649108887,
+      4.315277099609375,
+      2.7187488079071045,
+      4.312882423400879
+    ],
+    "mean_loss": 3.9760672450065613,
+    "all_logits_finite": true,
+    "scope": "Four fixed windows on remaining validation file; NOT historical validation metric or full evaluation."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/magician/karpathy/cs336/assignment1-basics/docs/diagrams/attention-detail.architecture.json",
+  "output": "/Users/magician/karpathy/cs336/assignment1-basics/docs/diagrams/attention-detail.html",
+  "specification": {
+    "sha256": "584f11d1c4c642d4edba1e1534a06757ec68b8e597a98a63816b2a56efe55ddd",
+    "bytes": 4690
+  },
+  "artifact": {
+    "sha256": "9db1a65c514e98524224df32fd80e7aaaf6460f3fd3fc98e2deac1ef460b844a",
+    "bytes": 711477
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

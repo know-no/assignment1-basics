@@ -17,10 +17,13 @@ class GLU(nn.Module):
         # 手动初始化， randn 容易梯度爆炸
         nn.init.xavier_uniform(self.weight_gate)
         nn.init.xavier_uniform(self.weight_up)
+        # 原地初始化
+        # nn.init.xavier_uniform_(self.weight_gate)
+        # nn.init.xavier_uniform_(self.weight_up)
 
     def forward(self, x):
         gate_logit = x @ self.weight_gate + self.bias_gate
-        up_logit = x @ self.weight_gate + self.bias_up
+        up_logit = x @ self.weight_up + self.bias_up
 
         return torch.sigmoid(gate_logit) * up_logit
 

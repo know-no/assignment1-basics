@@ -17,15 +17,15 @@ class FFN(nn.Module):
 
 
     def forward(self, x:torch.Tensor):
-        
+        # 先升维，扩充到更宽的中间维度； 这个让每个token内部的维度相互交流信息，而不是 token 之间交流信息，注意力是 token 之间交流
         gate_linear = x @ self.w1
-        gate = standard_swish(gate_linear)
+        gate = standard_swish(gate_linear) # 非线性激活函数，上面的升维主要是为了激活值
 
-        up = x @ self.w3
+        up = x @ self.w3 # 升维
 
-        intermediate = gate * up
+        intermediate = gate * up 
 
-        return intermediate @ self.w2
+        return intermediate @ self.w2 # 降维
         
         
 

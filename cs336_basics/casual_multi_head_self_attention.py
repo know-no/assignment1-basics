@@ -73,6 +73,24 @@ class CasualMultiHeadSelfAttentionRoPE(nn.Module):
         self.wv = nn.Parameter(torch.randn(self.d_model, self.d_model))
 
         self.wo = nn.Parameter(torch.randn(self.d_model, self.d_model))
+# 前面每个 Attention Head 分别算出自己的结果, merge 只是让各个 head 直接拼接，但“拼接”不会让不同 Head 的信息充分混合，所以再执行wo，把所有 Head 的输出重新混合，得到最终的 Attention 输出。
+# Head 1：关注“法国”
+# Head 2：关注“首都”
+# merge_heads 只是：
+# [Head 1 的结果 | Head 2 的结果]
+# wo 则会学习如何组合：
+# 法国信息 + 首都信息 → “法国首都”相关表示
+# 完整过程：
+# 多个 Head 分别关注不同信息
+#            ↓
+# _merge_heads：把结果拼起来
+#            ↓
+# wo：重新加权、混合所有 Head
+#            ↓
+# 得到 d_model 维 Attention 输出
+#            ↓
+# 与残差 x 相加
+# 如果没有 wo，代码仍然可以运行，形状也正确，但各个 Head 的结果只是简单并排放置，模型缺少一个学习“如何整合多个 Head”的线性层
     
     def _split_heads(self, x: torch.Tensor) -> torch.Tensor:
         # (..., seq_len, d_model) -> (..., num_heads, seq_len, head_dim)

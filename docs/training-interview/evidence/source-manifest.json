@@ -1,0 +1,322 @@
+{
+  "date": "2026-10-26",
+  "source_files": {
+    "/Users/magician/dev/clion/llm.c/llmc/adamw.cuh": {
+      "sha256": "08a7ddbc007c092006a0ba096dc644fe12939eb793f323c3f02eb611fad24fbb",
+      "referenced_lines": [
+        18,
+        26
+      ],
+      "line_count": 98
+    },
+    "/Users/magician/dev/clion/llm.c/llmc/attention.cuh": {
+      "sha256": "d86bcbfaa91d46c30f8e98f4fef693da038ab3ef9b1be18c446e30077808d450",
+      "referenced_lines": [
+        195
+      ],
+      "line_count": 276
+    },
+    "/Users/magician/dev/clion/llm.c/llmc/cuda_common.h": {
+      "sha256": "a8e62a7a6c76c5c410872d4b999e4afa167f966c7d5620d266b1fd51f719ab2e",
+      "referenced_lines": [
+        75,
+        81
+      ],
+      "line_count": 209
+    },
+    "/Users/magician/dev/clion/llm.c/llmc/fused_classifier.cuh": {
+      "sha256": "64e591d812bc530b5bdba07eb6baa6c8ffaab4d3150276f6e5e58dc5ccc609f9",
+      "referenced_lines": [
+        65
+      ],
+      "line_count": 149
+    },
+    "/Users/magician/dev/clion/llm.c/llmc/zero.cuh": {
+      "sha256": "db46ddf5c15053d66cfa3679f79b895538a6b7a9ce7fe7f757f0400680607613",
+      "referenced_lines": [
+        509,
+        514,
+        532
+      ],
+      "line_count": 597
+    },
+    "/Users/magician/dev/clion/llm.c/test_gpt2.c": {
+      "sha256": "f08f9849455948677055e89ed5ac5992cf641593547ff772b8be8ea69e952780",
+      "referenced_lines": [
+        68,
+        115,
+        150
+      ],
+      "line_count": 195
+    },
+    "/Users/magician/dev/clion/llm.c/train_gpt2.c": {
+      "sha256": "6737a6c0945f5ac04d8fb534100506be9871df8c406995b34b84b3deec661258",
+      "referenced_lines": [
+        78,
+        120,
+        231,
+        347,
+        442,
+        449,
+        502,
+        556,
+        893,
+        898,
+        1004,
+        1077
+      ],
+      "line_count": 1182
+    },
+    "/Users/magician/dev/clion/llm.c/train_gpt2.cu": {
+      "sha256": "c85ab07c2b0f35229a2ab2e3547dce3598190303341d6529c2ef4b0ac042cafa",
+      "referenced_lines": [
+        219,
+        229,
+        344,
+        367,
+        454,
+        562,
+        788,
+        817,
+        894,
+        910,
+        928,
+        992,
+        1071,
+        1126,
+        1209,
+        1281,
+        1290,
+        1316,
+        1825,
+        1840
+      ],
+      "line_count": 1904
+    },
+    "/Users/magician/dev/clion/llm.c/train_gpt2.py": {
+      "sha256": "757d0cea0d48cbc4c7d7d70371f955d49cdf3a7cfb4c87701a720c2fe0905c34",
+      "referenced_lines": [
+        128
+      ],
+      "line_count": 860
+    },
+    "/Users/magician/karpathy/bpe-tokenizer/include/bpe/tokenizer.h": {
+      "sha256": "a26e9e5d4f72300d18fc3592f519c002386faaa70632d79d31b2a02391afeb06",
+      "referenced_lines": [
+        14,
+        51,
+        131
+      ],
+      "line_count": 149
+    },
+    "/Users/magician/karpathy/bpe-tokenizer/src/app/main.cpp": {
+      "sha256": "b887cf7df5623a22d8e9b8267e813ccb85ce54fb87a84158db05cceccc257703",
+      "referenced_lines": [
+        14
+      ],
+      "line_count": 35
+    },
+    "/Users/magician/karpathy/bpe-tokenizer/src/bpe/tokenizer.cpp": {
+      "sha256": "9abd3f660f592c4ec171fcc10066b249c522b12554aef5a5df81f7543a23e9d6",
+      "referenced_lines": [
+        14,
+        16,
+        45,
+        57,
+        75,
+        88,
+        92,
+        94,
+        109,
+        136,
+        146,
+        157,
+        186,
+        199,
+        254
+      ],
+      "line_count": 286
+    },
+    "/Users/magician/karpathy/bpe-tokenizer/tests/CMakeLists.txt": {
+      "sha256": "7958b2482fd6729d5bbd788c0b19c8d1f483942df8182f3e175c61269f969575",
+      "referenced_lines": [
+        5
+      ],
+      "line_count": 13
+    },
+    "/Users/magician/karpathy/bpe-tokenizer/tests/test_tokenizer.cpp": {
+      "sha256": "52f8755b9c58e1cf9a24447bddd7a5a89640a0c5bbd35401331f7c462207ecb9",
+      "referenced_lines": [
+        7,
+        26,
+        49
+      ],
+      "line_count": 56
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/checkpoints/train_config.json": {
+      "sha256": "21b251882a33a05c4917c302894a3ba49c5b4eaffdd52638686e6f45206e2e7e",
+      "referenced_lines": [
+        1
+      ],
+      "line_count": 38
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/adamw.py": {
+      "sha256": "86df007549f85f010c2db929834d76b4ea4b7240e33f9e236b3b3f89f5cd7f8b",
+      "referenced_lines": [
+        35
+      ],
+      "line_count": 49
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/casual_multi_head_self_attention.py": {
+      "sha256": "05df780c4dd263d7f1af0479445f5e2922673eb597c05987cd81ae0fdf67ae18",
+      "referenced_lines": [
+        71,
+        95,
+        111,
+        128,
+        143
+      ],
+      "line_count": 147
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/clip_gradient.py": {
+      "sha256": "af46f6d950e089a9c52eaa92293c06cedc085bc910d625eec24ca7428eda170b",
+      "referenced_lines": [
+        8
+      ],
+      "line_count": 22
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/cross_entropy_loss.py": {
+      "sha256": "fb1bfe4c405bf31f8069bb1e994f1f7f937ccd1743dff74e701f6defcb4376aa",
+      "referenced_lines": [
+        19
+      ],
+      "line_count": 36
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/data_loader.py": {
+      "sha256": "05b63ff4ceadad0a40620a7dca9396edf2c64e7ba4fcb0047584263358ee0453",
+      "referenced_lines": [
+        4
+      ],
+      "line_count": 29
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/ffn.py": {
+      "sha256": "2ccd474d6e7ce116a2da5223eefa97fc2eb57a3126996dd4148e753ddceb96b8",
+      "referenced_lines": [
+        13,
+        19
+      ],
+      "line_count": 31
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/full_llm.py": {
+      "sha256": "374cd46fcda58b83a6e6d5061306b66f4a0c45d37fd8de72b301c77f9d6ff388",
+      "referenced_lines": [
+        31,
+        47,
+        55
+      ],
+      "line_count": 71
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/generation.py": {
+      "sha256": "9e21b28c40d264fd69eac39989af3f1e5ea1fe7772bc295e7a90e1b7e771d885",
+      "referenced_lines": [
+        117
+      ],
+      "line_count": 179
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/learn_rate_scheduling.py": {
+      "sha256": "ddce31a5e2ea99dfd930b2a7daf6785b58759e21f3fbbaef07b18fdcf0bd7f30",
+      "referenced_lines": [
+        7
+      ],
+      "line_count": 20
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/rms_norm.py": {
+      "sha256": "130e6a5fb04f9a43fe9d8cdf9edad96d813e604ae22bc65f4468ee661e864f0a",
+      "referenced_lines": [
+        17
+      ],
+      "line_count": 28
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/rope.py": {
+      "sha256": "8f1b4672ed3e2510d9f928f4f3b2612e85565386161e4f2dc0469ac22f61f192",
+      "referenced_lines": [
+        13
+      ],
+      "line_count": 134
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/save_and_load.py": {
+      "sha256": "24bdca7ef060ff3d1f9c5a051f308d073cb8f14680912ecfb7d00cef82fe8575",
+      "referenced_lines": [
+        10
+      ],
+      "line_count": 43
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/swish.py": {
+      "sha256": "8815c7d438d59bda1d675d9a114126a1cd5343dff6326fa1f72014da10fcbab3",
+      "referenced_lines": [
+        5
+      ],
+      "line_count": 24
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/tokenizer.py": {
+      "sha256": "c84925f22398402d6fda2da8e6483d85eac82654a7d19abcb4e80b5714dd604d",
+      "referenced_lines": [
+        11,
+        61,
+        77,
+        106,
+        182
+      ],
+      "line_count": 194
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/cs336_basics/train.py": {
+      "sha256": "e9b11d552e1d4782d33cfbfe2e7e12e974c5cb3270a49f4a4e1e3942eb047953",
+      "referenced_lines": [
+        64,
+        197,
+        252,
+        274,
+        287,
+        294,
+        304,
+        324,
+        436,
+        488,
+        490,
+        499,
+        502,
+        517
+      ],
+      "line_count": 534
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/tests/adapters.py": {
+      "sha256": "4ace3937f1a43950c86fed694bbe172efcbfb7a6263eb732508cc2a8215e1719",
+      "referenced_lines": [
+        324,
+        481
+      ],
+      "line_count": 695
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/tests/test_optimizer.py": {
+      "sha256": "53498ba85e149e46d6d8a0110bed111cfd4de80c05c995da6d57a69473c8afb8",
+      "referenced_lines": [
+        29
+      ],
+      "line_count": 95
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/tests/test_tokenizer.py": {
+      "sha256": "a935fd4b3da985d957321bfb1794db3e840473da3b759193b6b5409db34b9551",
+      "referenced_lines": [
+        193
+      ],
+      "line_count": 464
+    },
+    "/Users/magician/karpathy/cs336/assignment1-basics/tests/test_train_bpe.py": {
+      "sha256": "16418ae5dab1b509a967186d1bf025ad3647a6998a4489c991031d9f172a65ef",
+      "referenced_lines": [
+        8
+      ],
+      "line_count": 88
+    }
+  }
+}

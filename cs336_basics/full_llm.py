@@ -57,9 +57,10 @@ class SimpleTransformer(nn.Module):
             raise ValueError(
                 f"input sequence_length={x.shape[-1]} exceeds context_length={self.context_length}"
             )
-
-        embed = self.embedding.forward(x)
-
+        # 想到一个问题，既然从词表出来的向量，进入 block，每次都要归一化，为什么不提前离线归一化?
+        embed = self.embedding.forward(x) # 因为非词表向量，也要归一化，这个是运算时得到的，所以不如在 block 里一起归一化
+                                        # 归一化，是有可以学习的缩放范数 gamma
+                                        # 以及词表embedding，往往会和其他模块共享；比如 和输出头权重共享，或者投机采样时共享给草稿模型
         h = embed
         for block in self.attention_layers:
             h = block(h)

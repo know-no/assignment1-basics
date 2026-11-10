@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "SimpleTransformer · 模型与残差块",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "token-input",
+      "type": "external",
+      "label": "Token IDs",
+      "sublabel": "输入 [B, T]",
+      "pos": [
+        70,
+        680
+      ],
+      "size": [
+        210,
+        64
+      ]
+    },
+    {
+      "id": "token-embedding",
+      "type": "backend",
+      "label": "Embedding",
+      "sublabel": "[B, T, D] · D = 256",
+      "pos": [
+        70,
+        555
+      ],
+      "size": [
+        210,
+        64
+      ]
+    },
+    {
+      "id": "block-stack",
+      "type": "backend",
+      "label": "Transformer Block × N",
+      "sublabel": "N = 6 · 各层独立权重",
+      "pos": [
+        70,
+        415
+      ],
+      "size": [
+        210,
+        72
+      ]
+    },
+    {
+      "id": "final-norm",
+      "type": "backend",
+      "label": "Final RMSNorm",
+      "sublabel": "[B, T, D]",
+      "pos": [
+        70,
+        265
+      ],
+      "size": [
+        210,
+        64
+      ]
+    },
+    {
+      "id": "vocab-head",
+      "type": "backend",
+      "label": "Linear · LM Head",
+      "sublabel": "logits [B, T, V] · V = 256",
+      "pos": [
+        70,
+        125
+      ],
+      "size": [
+        210,
+        64
+      ]
+    },
+    {
+      "id": "block-input",
+      "type": "external",
+      "label": "块输入 x",
+      "sublabel": "[B, T, D]",
+      "pos": [
+        575,
+        680
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "attention-norm",
+      "type": "backend",
+      "label": "RMSNorm 1",
+      "sublabel": "u = ln1(x)",
+      "pos": [
+        575,
+        555
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "causal-mha",
+      "type": "backend",
+      "label": "因果 MHA + RoPE",
+      "sublabel": "8 个 Q / K / V 头 · d = 32",
+      "pos": [
+        575,
+        425
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "attention-residual",
+      "type": "backend",
+      "label": "⊕ 第一次残差",
+      "sublabel": "h = x + Attention(u)",
+      "pos": [
+        575,
+        295
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "ffn-norm",
+      "type": "backend",
+      "label": "RMSNorm 2",
+      "sublabel": "z = ln2(h)",
+      "pos": [
+        1070,
+        555
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "gated-ffn",
+      "type": "backend",
+      "label": "FFN · SwiGLU",
+      "sublabel": "256 → 1024 → 256",
+      "pos": [
+        1070,
+        425
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "ffn-residual",
+      "type": "backend",
+      "label": "⊕ 块输出 y",
+      "sublabel": "y = h + FFN(z)",
+      "pos": [
+        1070,
+        295
+      ],
+      "size": [
+        230,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "SimpleTransformer.forward · 自下向上",
+      "wraps": [
+        "token-input",
+        "token-embedding",
+        "block-stack",
+        "final-norm",
+        "vocab-head"
+      ],
+      "pad": 30
+    },
+    {
+      "kind": "region",
+      "label": "PreNormTransformerBlock.forward · 展开一层",
+      "wraps": [
+        "block-input",
+        "attention-norm",
+        "causal-mha",
+        "attention-residual",
+        "ffn-norm",
+        "gated-ffn",
+        "ffn-residual"
+      ],
+      "pad": 35
+    }
+  ],
+  "connections": [
+    {
+      "from": "token-input",
+      "to": "token-embedding"
+    },
+    {
+      "from": "token-embedding",
+      "to": "block-stack"
+    },
+    {
+      "from": "block-stack",
+      "to": "final-norm"
+    },
+    {
+      "from": "final-norm",
+      "to": "vocab-head"
+    },
+    {
+      "from": "block-input",
+      "to": "attention-norm"
+    },
+    {
+      "from": "attention-norm",
+      "to": "causal-mha"
+    },
+    {
+      "from": "causal-mha",
+      "to": "attention-residual"
+    },
+    {
+      "from": "block-input",
+      "to": "attention-residual",
+      "label": "保留 x",
+      "variant": "emphasis",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "from": "attention-residual",
+      "to": "ffn-norm",
+      "label": "h",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "ffn-norm",
+      "to": "gated-ffn"
+    },
+    {
+      "from": "gated-ffn",
+      "to": "ffn-residual"
+    },
+    {
+      "from": "attention-residual",
+      "to": "ffn-residual",
+      "label": "保留 h",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "读图",
+      "items": [
+        "左侧是模型主干；右侧展开每一层。箭头沿张量流向；⊕ 为逐元素相加。"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "配置来源",
+      "items": [
+        "train.py 默认：N=6，D=256，H=8，F=1024，V=256，输入上限 256。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "FFN 内部",
+      "items": [
+        "FFN(z) = [SiLU(zW1) ⊙ (zW3)] W2；两路先扩维，相乘后投影回 D。"
+      ]
+    }
+  ]
+}

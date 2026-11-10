@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Attention · 从 Q / K / V 到上下文",
+    "locale": "zh-CN",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "attention-input",
+      "type": "external",
+      "label": "输入 u = ln1(x)",
+      "sublabel": "[B, T, D] · D = H × d",
+      "pos": [
+        480,
+        730
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "query-project",
+      "type": "backend",
+      "label": "Q = u Wqᵀ · 拆头",
+      "sublabel": "[B, T, D] → [B, H, T, d]",
+      "pos": [
+        50,
+        570
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "key-project",
+      "type": "backend",
+      "label": "K = u Wkᵀ · 拆头",
+      "sublabel": "[B, T, D] → [B, H, T, d]",
+      "pos": [
+        480,
+        570
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "value-project",
+      "type": "backend",
+      "label": "V = u Wvᵀ · 拆头",
+      "sublabel": "[B, H, T, d] · 不做 RoPE",
+      "pos": [
+        1110,
+        570
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "rotate-query",
+      "type": "backend",
+      "label": "RoPE(Q, positions)",
+      "sublabel": "相邻维度对旋转 · 形状不变",
+      "pos": [
+        50,
+        410
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "rotate-key",
+      "type": "backend",
+      "label": "RoPE(K, positions)",
+      "sublabel": "默认 positions = 0 … T−1",
+      "pos": [
+        480,
+        410
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "qk-scores",
+      "type": "backend",
+      "label": "S = Q′ K′ᵀ / √d",
+      "sublabel": "分数矩阵 [B, H, T, T]",
+      "pos": [
+        480,
+        230
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "causal-softmax",
+      "type": "backend",
+      "label": "因果 Mask → Softmax",
+      "sublabel": "未来填 −∞ · 沿最后一维归一化",
+      "pos": [
+        795,
+        230
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "weighted-values",
+      "type": "backend",
+      "label": "C = P @ V",
+      "sublabel": "各头上下文 [B, H, T, d]",
+      "pos": [
+        1110,
+        230
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "merge-context",
+      "type": "backend",
+      "label": "合并 H 个头",
+      "sublabel": "transpose → contiguous → view",
+      "pos": [
+        1110,
+        75
+      ],
+      "size": [
+        240,
+        68
+      ]
+    },
+    {
+      "id": "output-projection",
+      "type": "backend",
+      "label": "输出 = merge(C) Woᵀ",
+      "sublabel": "[B, T, D] · 返回块内残差加法",
+      "pos": [
+        715,
+        75
+      ],
+      "size": [
+        300,
+        68
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "attention-input",
+      "to": "query-project",
+      "fromSide": "left",
+      "toSide": "bottom"
+    },
+    {
+      "from": "attention-input",
+      "to": "key-project"
+    },
+    {
+      "from": "attention-input",
+      "to": "value-project",
+      "fromSide": "right",
+      "toSide": "bottom"
+    },
+    {
+      "from": "query-project",
+      "to": "rotate-query"
+    },
+    {
+      "from": "key-project",
+      "to": "rotate-key"
+    },
+    {
+      "from": "rotate-query",
+      "to": "qk-scores",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "from": "rotate-key",
+      "to": "qk-scores"
+    },
+    {
+      "from": "qk-scores",
+      "to": "causal-softmax"
+    },
+    {
+      "from": "causal-softmax",
+      "to": "weighted-values"
+    },
+    {
+      "from": "value-project",
+      "to": "weighted-values",
+      "label": "V 直达加权汇总",
+      "variant": "emphasis"
+    },
+    {
+      "from": "weighted-values",
+      "to": "merge-context"
+    },
+    {
+      "from": "merge-context",
+      "to": "output-projection"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "谁看谁",
+      "items": [
+        "Q 是当前位置的查询；K 用于匹配；Softmax 权重 P 对 V 做加权汇总。"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "T = 4 示例",
+      "items": [
+        "位置 0 只看 0；位置 1 看 0、1；位置 2 看 0、1、2；位置 3 看全部。"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "真实实现",
+      "items": [
+        "Q/K/V 均有 H=8 个头，d=32；RoPE 仅旋转 Q/K。此路径无 KV cache。"
+      ]
+    }
+  ]
+}

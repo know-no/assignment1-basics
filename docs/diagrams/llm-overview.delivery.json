@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/magician/karpathy/cs336/assignment1-basics/docs/diagrams/llm-overview.architecture.json",
+  "output": "/Users/magician/karpathy/cs336/assignment1-basics/docs/diagrams/llm-overview.html",
+  "specification": {
+    "sha256": "3e1a30597380ee5a8ac017b959dea4ba782aa7f3208640b4b5ab21fe7a9b3ec8",
+    "bytes": 5279
+  },
+  "artifact": {
+    "sha256": "009d3ac517b0cd6bf4a1bba3650cd108b61d6e5ee1ed68e2c4e86389e3fd832c",
+    "bytes": 715171
+  },
+  "validation": {
+    "checksPassed": 9,
+    "checkCount": 9,
+    "compositionProfile": "showcase",
+    "compositionStatus": "pass",
+    "errors": 0,
+    "warnings": 0
+  }
+}

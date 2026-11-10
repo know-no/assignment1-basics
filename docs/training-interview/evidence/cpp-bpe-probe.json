@@ -1,0 +1,17 @@
+{
+  "trained_raw_round_trip": true,
+  "raw_encoding_compresses_abababab": true,
+  "vocab_size_return": 0,
+  "all_256_bytes_round_trip": true,
+  "nul_utf8_and_invalid_utf8_byte_round_trip": true,
+  "unknown_id_silently_dropped": true,
+  "untrained_encode_nonempty": true,
+  "untrained_decode_empty": true,
+  "pattern_and_raw_same_ids_for_probe": true,
+  "special_encode_empty": true,
+  "batch_encode_empty": true,
+  "vector_train_left_prior_encoding_unchanged": true,
+  "stream_save_bytes": 0,
+  "empty_input_round_trip": true,
+  "requested_vocab_1_still_round_trips_all_bytes": true
+}

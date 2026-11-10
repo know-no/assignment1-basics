@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-26",
+  "status": "PASS",
+  "question_counts": {
+    "02-tokenizer-and-data.md": 20,
+    "01-principles-and-diagnosis.md": 24,
+    "04-llmc.md": 18,
+    "00-evidence.md": 0,
+    "05-practice-and-mock.md": 6,
+    "03-cs336-source.md": 20
+  },
+  "unique_question_and_practice_ids": 88,
+  "local_link_occurrences_checked": 246,
+  "reference_link_occurrences_checked": 24,
+  "source_files_fingerprinted": 34,
+  "code_and_math_fences": "balanced",
+  "inspection_script_syntax": "valid",
+  "independent_semantic_reviews": [
+    "evidence/review.md",
+    "evidence/cpp-bpe-review.md",
+    "evidence/scope-review.md"
+  ],
+  "errors": [],
+  "scope": "Artifact structure and local source link checks only. C++ Debug build succeeded; CTest failed at vocab_size stub; NDEBUG output demonstrates removed assertions, not a correctness pass. Existing Python test failure and absence of GPU training validation remain.",
+  "scope_clarification": "The 4000-step checkpoint is one inspected artifact, not a ceiling on user experience, training duration, or question scope. Documentation-only revision; no new model tests or training."
+}
