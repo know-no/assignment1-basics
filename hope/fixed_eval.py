@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import time
 
@@ -44,6 +45,25 @@ def score(model, windows, batch_size, *, entropy=False):
             entropy_sum -= logp.exp().mul_(logp).sum(dim=-1).sum(dtype=torch.float64).item()
     count = windows.shape[0] * (windows.shape[1] - 1)
     return nll_sum / count, entropy_sum / count if entropy else None
+
+
+def snapshot(path, previous):
+    # Some shared filesystems invalidate open handles when latest.pt is replaced.
+    # Stage one generation locally before PyTorch seeks inside its zip archive.
+    with path.open("rb") as source:
+        def identity(stat):
+            return (path, stat.st_ino, stat.st_mtime_ns, stat.st_size)
+
+        version = identity(os.fstat(source.fileno()))
+        if version == previous:
+            return version, None
+        with tempfile.NamedTemporaryFile(prefix="tinypretrain-eval-", suffix=".pt") as local:
+            shutil.copyfileobj(source, local, length=4 * 1024 * 1024)
+            local.flush()
+            if local.tell() != version[-1] or identity(path.stat()) != version:
+                raise OSError("checkpoint changed while staging")
+            checkpoint = torch.load(local.name, map_location="cpu", weights_only=True, mmap=True)
+            return version, checkpoint
 
 
 def main():
@@ -90,24 +110,20 @@ def main():
         signature = None
         while progress < cfg["total_iters"]:
             path = args.baseline if progress < 0 else args.run_dir / "latest.pt"
-            if not path.is_file():
+            try:
+                signature, checkpoint = snapshot(path, signature)
+            except OSError as exc:
+                print(f"Retrying checkpoint snapshot: {exc}", flush=True)
                 time.sleep(10)
                 continue
-            # Keep one inode open: the trainer atomically replaces latest.pt at each save.
-            with path.open("rb") as stream:
-                st = os.fstat(stream.fileno())
-                current = (path, st.st_ino, st.st_mtime_ns, st.st_size)
-                if current != signature:
-                    checkpoint = torch.load(stream, map_location="cpu", weights_only=True)
-                    step = int(checkpoint["iteration"])
-                    if step > progress:
-                        model.load_state_dict(checkpoint["model_state_dict"], strict=True)
-                    del checkpoint
-                else:
-                    step = progress
-            signature = current
-            if step <= progress:
+            if checkpoint is None:
                 time.sleep(10)
+                continue
+            step = int(checkpoint["iteration"])
+            if step > progress:
+                model.load_state_dict(checkpoint["model_state_dict"], strict=True)
+            del checkpoint
+            if step <= progress:
                 continue
             train_loss, _ = score(model, train, batch)
             val_loss, val_entropy = score(model, val, batch, entropy=True)
