@@ -1,0 +1,29 @@
+[base]
+type = ml-easy-job
+
+[resource]
+usergroup = hadoop-friday-rl
+queue = root.shxs_training_cluster.hadoop-fridayagi.friday-h20
+mlp.sche.priority = P2
+
+[roles]
+workers = 1
+worker.gcoresh20-141g = 1
+worker.vcore = 8
+worker.memory = 32768
+worker.ports = 1
+worker.script = bash start.sh --keep-allocation
+afo.app.name = TinyPretrain
+
+[am]
+am.vcore = 1
+am.memory = 4096
+
+[docker]
+afo.docker.image.name = registry-offlinebiz.sankuai.com/custom_prod/com.sankuai.data.hadoop.gpu/mtaigc-commons/training_codelab_cuda12.4.0_python3.12_torch2.6_9cba394d:v1.0.0
+
+[others]
+afo.network.mode = TCP
+afo.pod.labels = sankuai.com/rdma_disable:true
+afo.dolphinfs.otherusers = hadoop-friday-sam
+with_requirements = false

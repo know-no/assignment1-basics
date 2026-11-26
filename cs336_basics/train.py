@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import json
+import math
 from pathlib import Path
-from typing import Any
+import sys
+import time
+from typing import Any, TextIO
 import importlib
 
 import numpy as np
@@ -47,6 +51,7 @@ USE_CUSTOM_CLIP_GRADIENT = True
 try:
     from cs336_basics.adamw import AdamWOptimizer
     from cs336_basics.full_llm import SimpleTransformer
+    from cs336_basics.hope_metrics import HopeMetrics
     from cs336_basics.learn_rate_scheduling import schedule_learning_rate
     from cs336_basics.tokenizer import Tokenizer
     from cs336_basics.save_and_load import load as load_checkpoint
@@ -55,6 +60,7 @@ except Exception:  # pragma: no cover
     # Allows running as: python cs336_basics/train.py (without package installation).
     from adamw import AdamWOptimizer
     from full_llm import SimpleTransformer
+    from hope_metrics import HopeMetrics
     from learn_rate_scheduling import schedule_learning_rate
     from tokenizer import Tokenizer
     from save_and_load import load as load_checkpoint
@@ -92,11 +98,10 @@ def _cross_entropy_loss(inputs: torch.Tensor, targets: torch.Tensor) -> torch.Te
     return torch.nn.functional.cross_entropy(inputs, targets)
 
 
-def _clip_gradients(parameters, max_l2_norm: float) -> None:
+def _clip_gradients(parameters, max_l2_norm: float) -> torch.Tensor:
     if _custom_clip_gradient is not None:
-        _custom_clip_gradient(parameters, max_l2_norm)
-    else:
-        torch.nn.utils.clip_grad_norm_(parameters, max_l2_norm)
+        return _custom_clip_gradient(parameters, max_l2_norm)
+    return torch.nn.utils.clip_grad_norm_(parameters, max_l2_norm)
 
 
 def parse_args() -> argparse.Namespace:
@@ -154,11 +159,24 @@ def parse_args() -> argparse.Namespace:
 
     io_group = parser.add_argument_group("io/logging")
     io_group.add_argument("--log-every", type=int, default=20)
+    io_group.add_argument("--hope-tracking", action="store_true",
+                          help="Also publish JSONL metrics to the current Hope job.")
+    io_group.add_argument("--hope-history-jsonl", type=Path,
+                          help="Replay older metrics with their original steps before training.")
+    io_group.add_argument(
+        "--metrics-jsonl", type=Path,
+        help="Append metrics for each update and evaluation. Cumulative target tokens assume "
+             "the same batch size and context length throughout the run, including before resume.",
+    )
     io_group.add_argument("--eval-every", type=int, default=200)
     io_group.add_argument("--eval-iters", type=int, default=20)
+    io_group.add_argument("--eval-batch-size", type=int, help="Sequences per evaluation batch (defaults to --batch-size).")
+    io_group.add_argument("--fixed-eval-seed", type=int, help="Evaluate the same validation windows before and during training.")
     io_group.add_argument("--save-every", type=int, default=500)
     io_group.add_argument("--checkpoint-path", type=Path, default=Path("checkpoints/latest.pt"))
-    io_group.add_argument("--resume", action="store_true")
+    resume_group = io_group.add_mutually_exclusive_group()
+    resume_group.add_argument("--resume", action="store_true")
+    resume_group.add_argument("--resume-from", type=Path, help="Load this checkpoint and save updates to --checkpoint-path.")
     io_group.add_argument("--config-out", type=Path, default=Path("checkpoints/train_config.json"))
 
     wandb_group = parser.add_argument_group("wandb")
@@ -167,6 +185,16 @@ def parse_args() -> argparse.Namespace:
     wandb_group.add_argument("--wandb-run-name", type=str, default=None)
 
     args = parser.parse_args()
+    if args.hope_tracking and args.metrics_jsonl is None:
+        parser.error("--hope-tracking requires --metrics-jsonl")
+    if args.hope_history_jsonl and not args.hope_tracking:
+        parser.error("--hope-history-jsonl requires --hope-tracking")
+    if args.eval_batch_size is None:
+        args.eval_batch_size = args.batch_size
+    if args.eval_batch_size < 1 or (args.fixed_eval_seed is not None and args.eval_iters < 1):
+        parser.error("Evaluation batch size and fixed evaluation iteration count must be positive.")
+    if args.resume_from is not None and not args.resume_from.is_file():
+        parser.error(f"Resume checkpoint does not exist: {args.resume_from}")
 
     using_token_data = args.train_data is not None and args.val_data is not None
     using_text_data = args.train_text is not None and args.val_text is not None
@@ -284,14 +312,16 @@ def open_token_array(path: Path, dtype: str) -> np.ndarray:
     return data
 
 
-def sample_batch(data: np.ndarray, batch_size: int, context_length: int, device: str) -> tuple[torch.Tensor, torch.Tensor]:
+def sample_batch(data: np.ndarray, batch_size: int, context_length: int, device: str,
+                 rng: np.random.RandomState | None = None) -> tuple[torch.Tensor, torch.Tensor]:
     max_start = int(data.shape[0]) - context_length - 1
     if max_start < 0:
         raise ValueError(
             f"Dataset length {data.shape[0]} is too short for context_length={context_length}. Need at least {context_length + 1}."
         )
 
-    starts = np.random.randint(0, max_start + 1, size=(batch_size,), dtype=np.int64)
+    sampler = np.random if rng is None else rng
+    starts = sampler.randint(0, max_start + 1, size=(batch_size,), dtype=np.int64)
     offsets = np.arange(context_length + 1, dtype=np.int64)
     window_idx = starts[:, None] + offsets[None, :]
 
@@ -308,12 +338,14 @@ def eval_loss(
     context_length: int,
     device: str,
     eval_iters: int,
+    seed: int | None = None,
 ) -> float:
     model.eval()
     losses = []
+    rng = np.random.RandomState(seed) if seed is not None else None
     with torch.no_grad():
         for _ in range(eval_iters):
-            x, y = sample_batch(data, batch_size, context_length, device)
+            x, y = sample_batch(data, batch_size, context_length, device, rng=rng)
             logits = model(x)
             loss = _cross_entropy_loss(logits.reshape(-1, logits.size(-1)), y.reshape(-1))
             losses.append(float(loss.item()))
@@ -403,7 +435,34 @@ def set_learning_rate(optimizer: torch.optim.Optimizer, lr: float) -> None:
 
 def main() -> None:
     args = parse_args()
+    if args.metrics_jsonl is not None:
+        ensure_parent(args.metrics_jsonl)
+    with (args.metrics_jsonl.open("a", encoding="utf-8") if args.metrics_jsonl else nullcontext()) as metrics_file:
+        publisher = None
+        if args.hope_tracking:
+            try:
+                publisher = HopeMetrics()
+            except (ImportError, RuntimeError) as exc:
+                print(f"[tracking] {exc}; metrics are available in {args.metrics_jsonl}", flush=True)
+        try:
+            if publisher and args.hope_history_jsonl:
+                publisher.replay(args.hope_history_jsonl)
+            train(args, metrics_file, publisher)
+        finally:
+            if publisher:
+                publisher.close()
 
+
+def write_metrics(stream: TextIO, step: int, values: dict[str, float | int],
+                  publisher: HopeMetrics | None = None) -> None:
+    row = {key: value if math.isfinite(value) else None for key, value in values.items()}
+    print(json.dumps({"step": step, **row}, allow_nan=False), file=stream, flush=True)
+    if publisher:
+        publisher.publish(step, row)
+
+
+def train(args: argparse.Namespace, metrics_file: TextIO | None, publisher: HopeMetrics | None = None) -> None:
+    measure_cuda = metrics_file is not None and torch.device(args.device).type == "cuda"
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
 
@@ -434,9 +493,12 @@ def main() -> None:
     )
 
     start_iter = 0
+    resume_path = args.resume_from
     if args.resume and args.checkpoint_path.exists():
-        print(f"[ckpt] loading from {args.checkpoint_path}")
-        start_iter = load_checkpoint(args.checkpoint_path, model=model, optimizer=optimizer)
+        resume_path = args.checkpoint_path
+    if resume_path is not None:
+        print(f"[ckpt] loading from {resume_path}")
+        start_iter = load_checkpoint(resume_path, model=model, optimizer=optimizer, restore_sampling_state=True)
         print(f"[ckpt] resumed at iteration {start_iter}")
 
     config = {
@@ -463,6 +525,10 @@ def main() -> None:
         "device": args.device,
         "seed": args.seed,
         "checkpoint_path": str(args.checkpoint_path),
+        "resume_from": str(resume_path) if resume_path is not None else None,
+        "eval_batch_size": args.eval_batch_size,
+        "eval_iters": args.eval_iters,
+        "fixed_eval_seed": args.fixed_eval_seed,
         "use_custom_cross_entropy_requested": USE_CUSTOM_CROSS_ENTROPY,
         "use_custom_cross_entropy_active": _custom_cross_entropy is not None,
         "use_custom_clip_gradient_requested": USE_CUSTOM_CLIP_GRADIENT,
@@ -485,8 +551,31 @@ def main() -> None:
         f"clip_gradient={'custom' if _custom_clip_gradient is not None else 'torch'}"
     )
 
+    def evaluate(step: int) -> None:
+        metrics = {}
+        if args.fixed_eval_seed is None:
+            metrics["train_loss"] = eval_loss(model, train_data, args.eval_batch_size, args.context_length,
+                                              args.device, args.eval_iters)
+        metrics["val_loss"] = eval_loss(model, val_data, args.eval_batch_size, args.context_length,
+                                        args.device, args.eval_iters, seed=args.fixed_eval_seed)
+        print(f"[eval] iter={step} " + " ".join(f"{name}={value:.6f}" for name, value in metrics.items()))
+        if metrics_file is not None:
+            val = metrics["val_loss"]
+            values = {"validation/loss": val,
+                      "validation/perplexity": math.exp(val) if val < math.log(sys.float_info.max) else math.inf}
+            write_metrics(metrics_file, step, values, publisher)
+        if wb is not None:
+            wb.log({"iter": step, **{f"eval/{name}": value for name, value in metrics.items()}}, step=step)
+
+    if args.fixed_eval_seed is not None:
+        evaluate(start_iter)
     model.train()
     for it in range(start_iter, args.total_iters):
+        if metrics_file is not None:
+            if measure_cuda:
+                torch.cuda.synchronize(args.device)
+                torch.cuda.reset_peak_memory_stats(args.device)
+            started = time.perf_counter()
         lr = schedule_learning_rate(
             it,
             args.learning_rate,
@@ -504,10 +593,29 @@ def main() -> None:
 
         loss.backward()
         if args.grad_clip > 0:
-            _clip_gradients(model.parameters(), args.grad_clip)
+            grad_norm = _clip_gradients(model.parameters(), args.grad_clip)
+        elif metrics_file is not None:
+            norms = [torch.linalg.vector_norm(p.grad.detach()) for p in model.parameters() if p.grad is not None]
+            grad_norm = torch.linalg.vector_norm(torch.stack(norms))
         optimizer.step()
 
         step = it + 1
+        if metrics_file is not None:
+            if measure_cuda:
+                torch.cuda.synchronize(args.device)
+            duration = time.perf_counter() - started
+            batch_tokens = y.numel()
+            values = {
+                "train/loss": loss.item(),
+                "train/lr": lr,
+                "train/grad_norm": grad_norm.item(),
+                "train/target_tokens": step * batch_tokens,
+                "train/step_ms": duration * 1000,
+                "train/tokens_per_second": batch_tokens / duration,
+            }
+            if measure_cuda:
+                values["train/peak_memory_mib"] = torch.cuda.max_memory_allocated(args.device) / (1024 ** 2)
+            write_metrics(metrics_file, step, values, publisher)
         if step % args.log_every == 0 or step == 1:
             msg = f"[train] iter={step}/{args.total_iters} loss={loss.item():.4f} lr={lr:.3e}"
             print(msg)
@@ -515,15 +623,12 @@ def main() -> None:
                 wb.log({"iter": step, "train/loss": float(loss.item()), "lr": lr}, step=step)
 
         if step % args.eval_every == 0 or step == args.total_iters:
-            train_eval = eval_loss(model, train_data, args.batch_size, args.context_length, args.device, args.eval_iters)
-            val_eval = eval_loss(model, val_data, args.batch_size, args.context_length, args.device, args.eval_iters)
-            print(f"[eval] iter={step} train_loss={train_eval:.4f} val_loss={val_eval:.4f}")
-            if wb is not None:
-                wb.log({"iter": step, "eval/train_loss": train_eval, "eval/val_loss": val_eval}, step=step)
+            evaluate(step)
 
         if step % args.save_every == 0 or step == args.total_iters:
             ensure_parent(args.checkpoint_path)
-            save_checkpoint(model=model, optimizer=optimizer, iteration=step, out=args.checkpoint_path)
+            save_checkpoint(model=model, optimizer=optimizer, iteration=step, out=args.checkpoint_path,
+                            save_sampling_state=True)
             print(f"[ckpt] saved iter={step} -> {args.checkpoint_path}")
 
     if wb is not None:

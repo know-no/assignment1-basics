@@ -1,30 +1,52 @@
-import torch
-import torch.nn as nn
-
-from torch import Tensor
-import os
-from typing import IO, Any, BinaryIO
 import mmap
+import os
+from pathlib import Path
+import tempfile
+from typing import IO, BinaryIO
+
+import numpy as np
+import torch
 
 
-def save(model: torch.nn.Module,
+def save(
+    model: torch.nn.Module,
     optimizer: torch.optim.Optimizer,
     iteration: int,
-    out: str | os.PathLike | BinaryIO | IO[bytes]):
+    out: str | os.PathLike | BinaryIO | IO[bytes],
+    *,
+    save_sampling_state: bool = False,
+) -> None:
     checkpoint = {
         "model_state_dict": model.state_dict(),
         "optimizer_state_dict": optimizer.state_dict(),
         "iteration": int(iteration),
     }
-    torch.save(checkpoint, out)
+    if save_sampling_state:
+        name, keys, pos, has_gauss, cached = np.random.get_state()
+        checkpoint["numpy_rng"] = (name, keys.tolist(), pos, has_gauss, cached)
+    if not isinstance(out, (str, os.PathLike)):
+        torch.save(checkpoint, out)
+        return
 
-
+    path = Path(out)
+    handle = tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False)
+    temp_path = Path(handle.name)
+    try:
+        with handle:
+            torch.save(checkpoint, handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_path, path)
+    finally:
+        temp_path.unlink(missing_ok=True)
 
 
 def load(
     src: str | os.PathLike | BinaryIO | IO[bytes],
     model: torch.nn.Module,
     optimizer: torch.optim.Optimizer,
+    *,
+    restore_sampling_state: bool = False,
 ) -> int:
     if isinstance(src, (str, os.PathLike)):
         with open(src, "rb") as f:
@@ -40,4 +62,7 @@ def load(
 
     model.load_state_dict(model_state)
     optimizer.load_state_dict(optimizer_state)
+    if restore_sampling_state and "numpy_rng" in checkpoint:
+        name, keys, pos, has_gauss, cached = checkpoint["numpy_rng"]
+        np.random.set_state((name, np.asarray(keys, dtype=np.uint32), pos, has_gauss, cached))
     return int(checkpoint["iteration"])
