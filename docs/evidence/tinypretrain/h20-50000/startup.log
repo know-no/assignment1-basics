@@ -1,0 +1,52 @@
+total 362M
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 315M Nov 26 23:36 afo-base-0.0.1-SNAPSHOT.jar
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 2.2M Nov 26 23:39 afo-dist-user-files.tar.gz
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 1.8K Nov 26 23:36 afo-log4j.properties
+drwx------  2 hadoop-friday-rl hadoop-friday-rl 4.0K Nov 26 23:35 cs336_basics
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl  12K Nov 26 23:36 docker-run.sh
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 1.2K Nov 26 23:36 export_gid_index.sh
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 8.3K Nov 26 23:36 hdfs-site.xml
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 1.9K Nov 26 23:36 init_venv.sh
+drwx------  2 hadoop-friday-rl hadoop-friday-rl   50 Nov 26 23:36 jars
+drwx------ 10 hadoop-friday-rl hadoop-friday-rl  159 Nov 26 23:36 jdk-11.0.12
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl  45M Nov 26 23:36 libbwfs76.so
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 9.0K Nov 26 23:36 libshm_byte_buffer.so
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl 4.7K Nov 26 23:35 start.sh
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl  368 Nov 26 23:36 tensorboard_afo.py
+drwx------  3 hadoop-friday-rl hadoop-friday-rl   30 Nov 26 23:35 tests
+-r-x------  1 hadoop-friday-rl hadoop-friday-rl  898 Nov 26 23:35 TinyPretrain.hope
+drwx------  2 hadoop-friday-rl hadoop-friday-rl  318 Nov 26 17:03 wheels
+[allocation] Worker will stay running after the training command exits.
+Python=/usr/local/conda/bin/python version=3.12.7
+GPU=NVIDIA H20-3e torch=2.6.0+cu124 CUDA=12.4
+Looking in links: /workdir/wheels
+Processing ./wheels/regex-2025.7.34-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+Processing ./wheels/jaxtyping-0.3.2-py3-none-any.whl
+Processing ./wheels/wadler_lindig-0.1.7-py3-none-any.whl (from jaxtyping>=0.3.0)
+Installing collected packages: wadler-lindig, regex, jaxtyping
+Successfully installed jaxtyping-0.3.2 regex-2025.7.34 wadler-lindig-0.1.7
+Processing /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/launch/tracking-sdk-368/hope-3.6.8-py3-none-any.whl
+Processing /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/launch/tracking-sdk-368/prettytable-3.11.0-py3-none-any.whl
+Processing /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/launch/tracking-sdk-368/six-1.16.0-py2.py3-none-any.whl
+Processing /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/launch/tracking-sdk-368/thrift-0.21.0-py3-none-any.whl
+Processing /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/launch/tracking-sdk-368/wcwidth-0.2.13-py2.py3-none-any.whl
+Installing collected packages: wcwidth, thrift, hope, six, prettytable
+Successfully installed hope-3.6.8 prettytable-3.11.0 six-1.16.0 thrift-0.21.0 wcwidth-0.2.13
+[init] Output: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj  Resume: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/h20-5020-5200.aC1kv0E4/latest.pt
+TinyStoriesV2-GPT4-train.bpe.uint32.bin: OK
+TinyStoriesV2-GPT4-valid.bpe.uint32.bin: OK
+[verify] Reopened step 5200, 57 optimizer states and sampling RNG from /tmp/cs336-h20.DQZDjnkT/resume.pt
+2026-11-26 23:42:06,663 [INFO] CONTAINER_ID: psx16wt2xru4vuomj-worker-0-0
+[ckpt] loading from /tmp/cs336-h20.DQZDjnkT/resume.pt
+[ckpt] resumed at iteration 5200
+[init] dataset=bpe-memmap train=/tmp/cs336-h20.DQZDjnkT/TinyStoriesV2-GPT4-train.bpe.uint32.bin val=/tmp/cs336-h20.DQZDjnkT/TinyStoriesV2-GPT4-valid.bpe.uint32.bin dtype=uint32
+[init] train_tokens=547994686 val_tokens=5535291 device=cuda
+[init] tokenizer_mode=bpe token_dtype=uint32
+[init] impls cross_entropy=custom clip_gradient=custom
+[eval] iter=5200 val_loss=3.746903
+2026-11-26 23:42:09,797 [INFO] begin save process ts: request pod id psx16wt2xru4vuomj-worker-0-0, rank 0, processTs 1795707726663
+2026-11-26 23:42:09,866 [INFO] save process ts success: request pod id psx16wt2xru4vuomj-worker-0-0, rank 0, processTs 1795707726663
+[train] iter=5300/50000 loss=3.6668 lr=3.000e-05
+[train] iter=5400/50000 loss=3.7180 lr=3.000e-05
+[eval] iter=5400 val_loss=3.741054
+[train] iter=5500/50000 loss=3.7027 lr=3.000e-05

@@ -1,0 +1,361 @@
+{
+  "step": 5200,
+  "starts_sha256": "58648310d91232810b8794c02e3ac6e85821d160af67eee1b0dfa270e62ad015",
+  "all_targets": {
+    "n": 131072,
+    "nll": 3.7567889936424326
+  },
+  "length_bounds": [
+    161,
+    195
+  ],
+  "by_length": {
+    "short": {
+      "first16": {
+        "n": 3508,
+        "nll": 2.0410717974388772
+      },
+      "body": {
+        "n": 27415,
+        "nll": 3.7734636947436533
+      },
+      "body_seen": {
+        "n": 13142,
+        "nll": 3.0816815611517296
+      },
+      "body_unseen": {
+        "n": 14273,
+        "nll": 4.410428649529967
+      },
+      "balanced_straight_quotes_inside": {
+        "n": 1948,
+        "nll": 4.219762357226258
+      },
+      "balanced_straight_quotes_outside": {
+        "n": 12052,
+        "nll": 3.65570771733899
+      },
+      "rank_1_100": {
+        "n": 17650,
+        "nll": 2.5153039032901523
+      },
+      "rank_101_1000": {
+        "n": 7588,
+        "nll": 5.307523366884448
+      },
+      "rank_1001_plus": {
+        "n": 2177,
+        "nll": 8.626966463209403
+      }
+    },
+    "mid": {
+      "first16": {
+        "n": 3476,
+        "nll": 2.0952761489571095
+      },
+      "body": {
+        "n": 35513,
+        "nll": 3.9094217974573704
+      },
+      "body_seen": {
+        "n": 16901,
+        "nll": 3.182815280551248
+      },
+      "body_unseen": {
+        "n": 18612,
+        "nll": 4.569231422550342
+      },
+      "balanced_straight_quotes_inside": {
+        "n": 2983,
+        "nll": 4.247165762327931
+      },
+      "balanced_straight_quotes_outside": {
+        "n": 17292,
+        "nll": 3.756842165642525
+      },
+      "rank_1_100": {
+        "n": 22240,
+        "nll": 2.5815194633081657
+      },
+      "rank_101_1000": {
+        "n": 10375,
+        "nll": 5.359351968564497
+      },
+      "rank_1001_plus": {
+        "n": 2898,
+        "nll": 8.909256989397289
+      }
+    },
+    "long": {
+      "first16": {
+        "n": 3657,
+        "nll": 2.496024094321448
+      },
+      "body": {
+        "n": 55520,
+        "nll": 4.054227772740491
+      },
+      "body_seen": {
+        "n": 28166,
+        "nll": 3.1932926105381747
+      },
+      "body_unseen": {
+        "n": 27354,
+        "nll": 4.940719685389116
+      },
+      "balanced_straight_quotes_inside": {
+        "n": 10382,
+        "nll": 4.445342211113461
+      },
+      "balanced_straight_quotes_outside": {
+        "n": 34300,
+        "nll": 3.899408430425347
+      },
+      "rank_1_100": {
+        "n": 33197,
+        "nll": 2.5973710114316644
+      },
+      "rank_101_1000": {
+        "n": 17027,
+        "nll": 5.3697210254934244
+      },
+      "rank_1001_plus": {
+        "n": 5296,
+        "nll": 8.956865667480852
+      }
+    }
+  },
+  "matched_depth_17_80": {
+    "cells": [
+      {
+        "story_from": 17,
+        "window_from": 1,
+        "short": {
+          "n": 831,
+          "nll": 3.6320872075752626
+        },
+        "long": {
+          "n": 989,
+          "nll": 3.9222828794056053
+        }
+      },
+      {
+        "story_from": 17,
+        "window_from": 65,
+        "short": {
+          "n": 900,
+          "nll": 3.501938184098237
+        },
+        "long": {
+          "n": 843,
+          "nll": 3.755865398757955
+        }
+      },
+      {
+        "story_from": 17,
+        "window_from": 129,
+        "short": {
+          "n": 948,
+          "nll": 3.488806421555115
+        },
+        "long": {
+          "n": 899,
+          "nll": 3.8814520491877604
+        }
+      },
+      {
+        "story_from": 17,
+        "window_from": 193,
+        "short": {
+          "n": 872,
+          "nll": 3.5523249883217516
+        },
+        "long": {
+          "n": 837,
+          "nll": 3.7278583727247363
+        }
+      },
+      {
+        "story_from": 33,
+        "window_from": 1,
+        "short": {
+          "n": 842,
+          "nll": 4.095251467970428
+        },
+        "long": {
+          "n": 906,
+          "nll": 4.167646553031236
+        }
+      },
+      {
+        "story_from": 33,
+        "window_from": 65,
+        "short": {
+          "n": 788,
+          "nll": 3.481701964108264
+        },
+        "long": {
+          "n": 1031,
+          "nll": 3.6739654782147775
+        }
+      },
+      {
+        "story_from": 33,
+        "window_from": 129,
+        "short": {
+          "n": 1010,
+          "nll": 3.450620443105587
+        },
+        "long": {
+          "n": 781,
+          "nll": 3.7598172799963145
+        }
+      },
+      {
+        "story_from": 33,
+        "window_from": 193,
+        "short": {
+          "n": 908,
+          "nll": 3.4613218050160843
+        },
+        "long": {
+          "n": 889,
+          "nll": 3.8842620765727487
+        }
+      },
+      {
+        "story_from": 49,
+        "window_from": 1,
+        "short": {
+          "n": 858,
+          "nll": 3.739188973088521
+        },
+        "long": {
+          "n": 908,
+          "nll": 4.259331397455809
+        }
+      },
+      {
+        "story_from": 49,
+        "window_from": 65,
+        "short": {
+          "n": 747,
+          "nll": 3.6414102711384415
+        },
+        "long": {
+          "n": 1113,
+          "nll": 3.8190901359528144
+        }
+      },
+      {
+        "story_from": 49,
+        "window_from": 129,
+        "short": {
+          "n": 944,
+          "nll": 3.6815121990265482
+        },
+        "long": {
+          "n": 738,
+          "nll": 3.8785648489822724
+        }
+      },
+      {
+        "story_from": 49,
+        "window_from": 193,
+        "short": {
+          "n": 951,
+          "nll": 3.514400608840053
+        },
+        "long": {
+          "n": 941,
+          "nll": 3.8897124026228025
+        }
+      },
+      {
+        "story_from": 65,
+        "window_from": 1,
+        "short": {
+          "n": 825,
+          "nll": 3.989984876978578
+        },
+        "long": {
+          "n": 865,
+          "nll": 4.181606890224566
+        }
+      },
+      {
+        "story_from": 65,
+        "window_from": 65,
+        "short": {
+          "n": 819,
+          "nll": 3.823419380571434
+        },
+        "long": {
+          "n": 1129,
+          "nll": 4.03846380808964
+        }
+      },
+      {
+        "story_from": 65,
+        "window_from": 129,
+        "short": {
+          "n": 890,
+          "nll": 3.795982711299668
+        },
+        "long": {
+          "n": 754,
+          "nll": 3.8118261486694553
+        }
+      },
+      {
+        "story_from": 65,
+        "window_from": 193,
+        "short": {
+          "n": 958,
+          "nll": 3.688565963851035
+        },
+        "long": {
+          "n": 959,
+          "nll": 3.991022656867873
+        }
+      }
+    ],
+    "pooled_weights_mean_short_long": [
+      3.6564520629606783,
+      3.9154140065856997
+    ],
+    "contributing_n_short_long": [
+      14091,
+      14582
+    ]
+  },
+  "examples": [
+    {
+      "group": "inside_quote",
+      "doc": 16290,
+      "prefix": " Tim replied, \"Salutations, Sue! I would be delighted to",
+      "target": " engage",
+      "argmax": " the",
+      "nll": 16.928613662719727,
+      "target_train_rank": 19813
+    },
+    {
+      "group": "outside_quote",
+      "doc": 25348,
+      "prefix": " pulling her back.\nBut it was too late. The truck hit",
+      "target": " Missile",
+      "argmax": " the",
+      "nll": 17.62126922607422,
+      "target_train_rank": 5800
+    },
+    {
+      "group": "seen_in_same_story",
+      "doc": 5591,
+      "prefix": " a time, there lived two friends, Nate and Keith. Nate and",
+      "target": " Keith",
+      "argmax": " said",
+      "nll": 16.1079158782959,
+      "target_train_rank": 10581
+    }
+  ]
+}

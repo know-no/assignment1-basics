@@ -1,0 +1,26 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "config": "wikitext-2-raw-v1",
+  "split": "validation",
+  "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "source_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+  "source_parquet_sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+  "source_parquet_bytes": 657209,
+  "licenses": [
+    "CC BY-SA 3.0",
+    "GFDL"
+  ],
+  "rows": 3760,
+  "empty_rows": 1299,
+  "serialized_text": "Keep all rows in published order. Replace trailing CR/LF of each row with a single LF; preserve every other character and all blank rows. Concatenate the rows. No EOS/BOS or other document delimiter added.",
+  "text_utf8_bytes": 1145547,
+  "text_utf8_sha256": "fbf387067edf87fc0f11e8cc1708be8ff6c944f6eeb98c1e34140c8a95629a00",
+  "tokenizer": "cs336_basics.train.load_bpe_tokenizer; Tokenizer.encode_iterable on one normalized line per dataset row (same line-by-line training preprocessing).",
+  "vocab_sha256": "196139668be63f3b5d6574427317ae82f612a97c5d1cdaf36ed2256dbf636783",
+  "merges_sha256": "ac33235097fe06d4a8fff0feac994644809e6eb6ab70669e1e9fd40ae032428e",
+  "dtype": "little-endian uint32",
+  "tokens": 248588,
+  "token_sha256": "aa655447854d09ff7297e5297886f3d956da304cca4d72f41e8e8c6bbca432c0",
+  "filename": "wikitext-2-raw-v1-validation.gpt2.uint32.bin",
+  "roundtrip_verified": true
+}

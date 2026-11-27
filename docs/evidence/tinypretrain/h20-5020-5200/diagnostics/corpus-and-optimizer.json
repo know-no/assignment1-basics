@@ -1,0 +1,18 @@
+{
+  "exact_match_definition": "UTF-8 bytes, split on <|endoftext|>, strip ASCII whitespace on both ends, drop empty stories, SHA-256 per story",
+  "train_documents": 2717495,
+  "train_unique_documents": 2717494,
+  "valid_documents": 27630,
+  "valid_unique_documents": 27630,
+  "valid_documents_matching_train": 0,
+  "training_corpus_tokens": 547994686,
+  "cumulative_training_target_tokens": 42598400,
+  "grad_clip_threshold": 1,
+  "training_steps": 180,
+  "times_clipped": 180,
+  "grad_norm_median": 15.124082088470459,
+  "grad_norm_range": [
+    10.80335521697998,
+    39.62981033325195
+  ]
+}

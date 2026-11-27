@@ -1,0 +1,116 @@
+3900/50000 loss=3.1799 lr=3.000e-05
+[train] iter=44000/50000 loss=3.2075 lr=3.000e-05
+[eval] iter=44000 val_loss=3.264312
+[ckpt] saved iter=44000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=44100/50000 loss=3.4440 lr=3.000e-05
+[train] iter=44200/50000 loss=3.2440 lr=3.000e-05
+[eval] iter=44200 val_loss=3.262872
+[train] iter=44300/50000 loss=3.1551 lr=3.000e-05
+[train] iter=44400/50000 loss=3.2860 lr=3.000e-05
+[eval] iter=44400 val_loss=3.262086
+[train] iter=44500/50000 loss=3.1944 lr=3.000e-05
+[ckpt] saved iter=44500 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=44600/50000 loss=3.3830 lr=3.000e-05
+[eval] iter=44600 val_loss=3.259194
+[train] iter=44700/50000 loss=3.1697 lr=3.000e-05
+[train] iter=44800/50000 loss=3.3745 lr=3.000e-05
+[eval] iter=44800 val_loss=3.259476
+[train] iter=44900/50000 loss=3.2557 lr=3.000e-05
+[train] iter=45000/50000 loss=3.2458 lr=3.000e-05
+[eval] iter=45000 val_loss=3.258656
+[ckpt] saved iter=45000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=45100/50000 loss=3.2524 lr=3.000e-05
+[train] iter=45200/50000 loss=3.2652 lr=3.000e-05
+[eval] iter=45200 val_loss=3.259858
+[train] iter=45300/50000 loss=3.2601 lr=3.000e-05
+[train] iter=45400/50000 loss=3.1537 lr=3.000e-05
+[eval] iter=45400 val_loss=3.255014
+[train] iter=45500/50000 loss=3.1838 lr=3.000e-05
+[ckpt] saved iter=45500 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=45600/50000 loss=3.2571 lr=3.000e-05
+[eval] iter=45600 val_loss=3.253288
+[train] iter=45700/50000 loss=3.3456 lr=3.000e-05
+[train] iter=45800/50000 loss=3.1723 lr=3.000e-05
+[eval] iter=45800 val_loss=3.251965
+[train] iter=45900/50000 loss=3.1684 lr=3.000e-05
+[train] iter=46000/50000 loss=3.2333 lr=3.000e-05
+[eval] iter=46000 val_loss=3.248798
+[ckpt] saved iter=46000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=46100/50000 loss=3.1745 lr=3.000e-05
+[train] iter=46200/50000 loss=3.2025 lr=3.000e-05
+[eval] iter=46200 val_loss=3.248546
+[train] iter=46300/50000 loss=3.1361 lr=3.000e-05
+[train] iter=46400/50000 loss=3.1248 lr=3.000e-05
+[eval] iter=46400 val_loss=3.244556
+[train] iter=46500/50000 loss=3.2237 lr=3.000e-05
+[ckpt] saved iter=46500 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=46600/50000 loss=3.2428 lr=3.000e-05
+[eval] iter=46600 val_loss=3.244257
+[train] iter=46700/50000 loss=3.2395 lr=3.000e-05
+[train] iter=46800/50000 loss=3.1999 lr=3.000e-05
+[eval] iter=46800 val_loss=3.242209
+[train] iter=46900/50000 loss=3.3054 lr=3.000e-05
+[train] iter=47000/50000 loss=3.0795 lr=3.000e-05
+[eval] iter=47000 val_loss=3.239693
+[ckpt] saved iter=47000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=47100/50000 loss=3.0768 lr=3.000e-05
+[train] iter=47200/50000 loss=3.2537 lr=3.000e-05
+[eval] iter=47200 val_loss=3.237676
+[train] iter=47300/50000 loss=3.2429 lr=3.000e-05
+[train] iter=47400/50000 loss=3.2909 lr=3.000e-05
+[eval] iter=47400 val_loss=3.236279
+[train] iter=47500/50000 loss=3.1540 lr=3.000e-05
+[ckpt] saved iter=47500 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=47600/50000 loss=3.2008 lr=3.000e-05
+[eval] iter=47600 val_loss=3.235910
+[train] iter=47700/50000 loss=3.1736 lr=3.000e-05
+[train] iter=47800/50000 loss=3.1775 lr=3.000e-05
+[eval] iter=47800 val_loss=3.232941
+[train] iter=47900/50000 loss=3.2041 lr=3.000e-05
+[train] iter=48000/50000 loss=3.2505 lr=3.000e-05
+[eval] iter=48000 val_loss=3.231705
+[ckpt] saved iter=48000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=48100/50000 loss=3.1710 lr=3.000e-05
+[train] iter=48200/50000 loss=3.2159 lr=3.000e-05
+[eval] iter=48200 val_loss=3.230923
+[train] iter=48300/50000 loss=3.2721 lr=3.000e-05
+[train] iter=48400/50000 loss=3.1837 lr=3.000e-05
+[eval] iter=48400 val_loss=3.229088
+[train] iter=48500/50000 loss=3.2213 lr=3.000e-05
+[ckpt] saved iter=48500 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=48600/50000 loss=3.1895 lr=3.000e-05
+[eval] iter=48600 val_loss=3.228617
+[train] iter=48700/50000 loss=3.2356 lr=3.000e-05
+[train] iter=48800/50000 loss=3.3258 lr=3.000e-05
+[eval] iter=48800 val_loss=3.225041
+[train] iter=48900/50000 loss=3.2098 lr=3.000e-05
+[train] iter=49000/50000 loss=3.1894 lr=3.000e-05
+[eval] iter=49000 val_loss=3.224422
+[ckpt] saved iter=49000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=49100/50000 loss=3.2466 lr=3.000e-05
+[train] iter=49200/50000 loss=3.2236 lr=3.000e-05
+[eval] iter=49200 val_loss=3.223148
+[train] iter=49300/50000 loss=3.3086 lr=3.000e-05
+[train] iter=49400/50000 loss=3.1981 lr=3.000e-05
+[eval] iter=49400 val_loss=3.221108
+[train] iter=49500/50000 loss=3.1913 lr=3.000e-05
+[ckpt] saved iter=49500 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[train] iter=49600/50000 loss=3.2632 lr=3.000e-05
+[eval] iter=49600 val_loss=3.221574
+[train] iter=49700/50000 loss=3.2291 lr=3.000e-05
+[train] iter=49800/50000 loss=3.1519 lr=3.000e-05
+[eval] iter=49800 val_loss=3.217840
+[train] iter=49900/50000 loss=3.2313 lr=3.000e-05
+[train] iter=50000/50000 loss=3.0408 lr=3.000e-05
+[eval] iter=50000 val_loss=3.218427
+[ckpt] saved iter=50000 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+Wrapping everything up for tracking...
+2026-11-27 03:26:21,237 [INFO] Terminating configuration listener...
+2026-11-27 03:26:21,237 [INFO] HopeTrackingLog total time consume: 1.674689531326294
+2026-11-27 03:26:21,237 [INFO] HopeTrackingLog total log count: 314060
+2026-11-27 03:26:25,239 [INFO] HopeTrackingSender total send count: 314059
+2026-11-27 03:26:25,258 [INFO] HopeTrackingSender total send count: 1
+2026-11-27 03:26:25,258 [INFO] HopeTrackingCollector total time consume: 1.3146216869354248
+[verify] Reopened step 50000, 57 optimizer states and sampling RNG from /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/TinyPretrain/psx16wt2xru4vuomj/latest.pt
+[allocation] training_exit=0; worker is holding the GPU allocation.
+NVIDIA H20-3e, GPU-82c021ce-a861-5159-15aa-8f6f53f9c292

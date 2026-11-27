@@ -1,0 +1,18 @@
+{
+  "train_tokens": 547994686,
+  "train_nonempty_stories": 2717495,
+  "train_stories_at_least_1025": 444,
+  "inside_1025_starts": 5847,
+  "all_1025_starts": 547993662,
+  "inside_257_starts": 41432007,
+  "all_257_starts": 547994430,
+  "valid_nonempty_stories": 27630,
+  "valid_stories_at_least_50": 27630,
+  "probed_distinct_positions": 82890,
+  "stories_matching_any": 59,
+  "matching_start": 59,
+  "matching_middle": 0,
+  "matching_end": 0,
+  "inside_1025_rate": 1.0669831433196394e-05,
+  "inside_257_rate": 0.07560662067313348
+}

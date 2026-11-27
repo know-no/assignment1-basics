@@ -1,0 +1,9 @@
+2026-11-26 14:52:43 TinyStoriesV2-GPT4-valid.txt tokens 5535291 bytes 22141164 max_id 50256 sha256 705c4d27dd6531c6e9a6d727f5eec14edfc197961681465534008bb6547fc4d1 seconds 0.51
+2026-11-26 14:52:43 validation bytes exactly match original using tiktoken and repository fixtures
+2026-11-26 14:52:43 waiting for verified source /Users/magician/karpathy/cs336/assignment1-basics/data/TinyStoriesV2-GPT4-train.txt
+2026-11-26 15:02:49 training sample comparison passed at 25 distributed positions
+2026-11-26 15:02:49 starting complete training corpus /Users/magician/karpathy/cs336/assignment1-basics/data/TinyStoriesV2-GPT4-train.txt workers 4
+2026-11-26 15:03:04 TinyStoriesV2-GPT4-train.txt 41.9% input 227618291 tokens
+2026-11-26 15:03:19 TinyStoriesV2-GPT4-train.txt 86.2% input 470713883 tokens
+2026-11-26 15:03:24 TinyStoriesV2-GPT4-train.txt tokens 547994686 bytes 2191978744 max_id 50256 sha256 baf8dfd9fe93113cedc271fb8c48411ce6d81e5162eb1a76f63d176d7082d076 seconds 34.98
+2026-11-26 15:03:24 published /Users/magician/karpathy/cs336/assignment1-basics/data/tokenized/TinyStoriesV2-GPT4-train.bpe.uint32.bin bytes 2191978744 sha256 baf8dfd9fe93113cedc271fb8c48411ce6d81e5162eb1a76f63d176d7082d076

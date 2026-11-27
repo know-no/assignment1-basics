@@ -1,0 +1,38 @@
+{
+  "dataset": "bpe-memmap train=data/tokenized/TinyStoriesV2-GPT4-train.bpe.uint32.bin val=data/tokenized/TinyStoriesV2-GPT4-valid.bpe.uint32.bin",
+  "token_dtype": "uint32",
+  "vocab_size": 50257,
+  "d_model": 256,
+  "num_heads": 8,
+  "d_ff": 1024,
+  "num_layers": 6,
+  "theta": 10000.0,
+  "max_seq_len": 1024,
+  "context_length": 256,
+  "batch_size": 32,
+  "total_iters": 5000,
+  "learning_rate": 0.0003,
+  "min_learning_rate": 3e-05,
+  "warmup_iters": 200,
+  "cosine_cycle_iters": 2000,
+  "weight_decay": 0.1,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "eps": 1e-08,
+  "grad_clip": 1.0,
+  "device": "cpu",
+  "seed": 1337,
+  "checkpoint_path": "checkpoints/latest.pt",
+  "use_custom_cross_entropy_requested": true,
+  "use_custom_cross_entropy_active": true,
+  "use_custom_clip_gradient_requested": true,
+  "use_custom_clip_gradient_active": true,
+  "tokenizer_mode": "bpe",
+  "tokenizer_vocab_path": "tests/fixtures/gpt2_vocab.json",
+  "tokenizer_merges_path": "tests/fixtures/gpt2_merges.txt",
+  "tokenizer_special_tokens": [
+    "<|endoftext|>"
+  ]
+}

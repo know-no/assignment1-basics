@@ -1,0 +1,40 @@
+[allocation] Worker will stay running after the training command exits.
+Python=/usr/local/conda/bin/python version=3.12.7
+GPU=NVIDIA H20-3e torch=2.6.0+cu124 CUDA=12.4
+Successfully installed jaxtyping-0.3.2 regex-2025.7.34 wadler-lindig-0.1.7
+TinyStoriesV2-GPT4-train.bpe.uint32.bin: OK
+TinyStoriesV2-GPT4-valid.bpe.uint32.bin: OK
+step-5000.pt: OK
+Inputs: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/inputs  Output: /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/h20-5000-5020.GgcUUJdG  CPU reference val_loss: 3.753302
+[ckpt] loading from /tmp/cs336-h20.bzI4MsJq/step-5000.pt
+[ckpt] resumed at iteration 5000
+[init] dataset=bpe-memmap train=/tmp/cs336-h20.bzI4MsJq/TinyStoriesV2-GPT4-train.bpe.uint32.bin val=/tmp/cs336-h20.bzI4MsJq/TinyStoriesV2-GPT4-valid.bpe.uint32.bin dtype=uint32
+[init] train_tokens=547994686 val_tokens=5535291 device=cuda
+[init] tokenizer_mode=bpe token_dtype=uint32
+[init] impls cross_entropy=custom clip_gradient=custom
+[eval] iter=5000 val_loss=3.753302
+[train] iter=5001/5020 loss=3.8934 lr=3.000e-05
+[train] iter=5002/5020 loss=3.7593 lr=3.000e-05
+[train] iter=5003/5020 loss=3.8619 lr=3.000e-05
+[train] iter=5004/5020 loss=3.8385 lr=3.000e-05
+[train] iter=5005/5020 loss=3.7994 lr=3.000e-05
+[train] iter=5006/5020 loss=3.7551 lr=3.000e-05
+[train] iter=5007/5020 loss=3.6891 lr=3.000e-05
+[train] iter=5008/5020 loss=3.7042 lr=3.000e-05
+[train] iter=5009/5020 loss=3.5784 lr=3.000e-05
+[train] iter=5010/5020 loss=3.6059 lr=3.000e-05
+[train] iter=5011/5020 loss=3.6796 lr=3.000e-05
+[train] iter=5012/5020 loss=3.7732 lr=3.000e-05
+[train] iter=5013/5020 loss=3.7015 lr=3.000e-05
+[train] iter=5014/5020 loss=3.8002 lr=3.000e-05
+[train] iter=5015/5020 loss=3.7685 lr=3.000e-05
+[train] iter=5016/5020 loss=3.6758 lr=3.000e-05
+[train] iter=5017/5020 loss=3.7523 lr=3.000e-05
+[train] iter=5018/5020 loss=3.7480 lr=3.000e-05
+[train] iter=5019/5020 loss=3.7254 lr=3.000e-05
+[train] iter=5020/5020 loss=3.6968 lr=3.000e-05
+[eval] iter=5020 val_loss=3.753219
+[ckpt] saved iter=5020 -> /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/h20-5000-5020.GgcUUJdG/latest.pt
+Reopened step 5020 from /mnt/dolphinfs/ssd_pool/docker/user/hadoop-friday-sam/luxuan/cs336/assignment1/runs/h20-5000-5020.GgcUUJdG/latest.pt
+[allocation] training_exit=0; worker is holding the GPU allocation.
+NVIDIA H20-3e, GPU-0c9030a9-7715-ca20-5361-20bd13eb680e
