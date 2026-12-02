@@ -15,7 +15,6 @@ class FFN(nn.Module):
 
         self.w2 = nn.Parameter(torch.randn(self.dff, self.d_model))
 
-
     def forward(self, x:torch.Tensor):
         # 先升维，扩充到更宽的中间维度； 这个让每个token内部的维度相互交流信息，而不是 token 之间交流信息，注意力是 token 之间交流
         gate_linear = x @ self.w1
@@ -26,6 +25,9 @@ class FFN(nn.Module):
         intermediate = gate * up 
 
         return intermediate @ self.w2 # 降维
-        
-        
 
+    def merge_forward(self, x: torch.Tensor):
+        w13 = torch.cat((self.w1, self.w3), dim=-1)
+        gate_linear, up = (x @ w13).chunk(2, dim=-1)
+        intermediate = standard_swish(gate_linear) * up
+        return intermediate @ self.w2 # 降维

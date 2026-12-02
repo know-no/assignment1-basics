@@ -145,3 +145,12 @@ class CasualMultiHeadSelfAttentionRoPE(nn.Module):
 
         out = self._merge_heads(context)
         return out @ self.wo.T
+        # 可以不先合并头，每个头单独和自己的wo 计算，然后得到每个头的维度输出；可以理解为，一个头的维度经过了 wo，对d_model 个输出维度做出了贡献，将来直接把多个头的输出贡献相加，就是所有头的结果了
+        # context: [..., num_heads, seq_len, head_dim]
+        # wo_by_head = self.wo.T.reshape(self.num_heads, self.head_dim, self.d_model)
+
+        # [..., num_heads, seq_len, d_model]
+        # projected = context @ wo_by_head
+
+        # 沿 num_heads 维度相加，得到 [..., seq_len, d_model]
+        # return projected.sum(dim=-3)
